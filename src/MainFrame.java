@@ -223,15 +223,15 @@ public class MainFrame extends javax.swing.JFrame {
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
     String sEmail=t1.getText();
     String pass=new String(t2.getPassword());
-    String rEmail=t1.getText();
-    String subject=t1.getText();
-    String body=t1.getText();
+    String rEmail=t3.getText();
+    String subject=t4.getText();
+    String body=t5.getText();
     
     Properties prop=new Properties();
     prop.put("mail.smtp.host", "smtp.gmail.com");
     prop.put("mail.smtp.auth", "true");
-    prop.put("mailsmtp.ssl.enable", "true");
-    prop.put("mail.smtp.port", "456");
+    prop.put("mail.smtp.ssl.enable", "true");
+    prop.put("mail.smtp.port", "465");
     
     Session session=Session.getInstance(prop,new Authenticator(){
     @Override
@@ -239,20 +239,20 @@ public class MainFrame extends javax.swing.JFrame {
     return new PasswordAuthentication(sEmail,pass);}
     });
     
-    MimeMessage mime=new MimeMessage(session);
+    MimeMessage message=new MimeMessage(session);
     try{
-    mime.setFrom(sEmail);
-    mime.setRecipient(Message.RecipientType.TO,new InternetAddress(eEmail));
-    mime.setSubject(subject);
+    message.setFrom(sEmail);
+    message.setRecipient(Message.RecipientType.TO,new InternetAddress(rEmail));
+    message.setSubject(subject);
     
     MimeMultipart mime=new MimeMultipart ();
     MimeBodyPart content=new MimeBodyPart();
     MimeBodyPart attach=new MimeBodyPart();
 
     try{
-    File file =new File("");
-    attach.attachFile(file);
-    
+   
+    attach.attachFile(f);
+    content.setText(body);
     mime.addBodyPart(content);
     mime.addBodyPart(attach);
     
@@ -264,20 +264,24 @@ public class MainFrame extends javax.swing.JFrame {
     message.setContent(mime);
     Transport.send(message);
     System.out.println("Mail Send");
+    JOptionPane.showMessageDialog(null, "Mail sent");
     }catch(Exception e){
     e.printStackTrace();
-    
+    JOptionPane.showMessageDialog(null, "Mail Not sent");
     
     }
-    }
+    
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void t4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_t4ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_t4ActionPerformed
-
+    File f;
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-   
+        JFileChooser fc=new JFileChooser();
+        fc.showOpenDialog(null);
+        f=fc.getSelectedFile();
+        t6.setText(f.getAbsolutePath());
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
